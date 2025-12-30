@@ -8,7 +8,7 @@ declare const __CLIENT_BUNDLE__: string
 const CLIENT_BUNDLE = __CLIENT_BUNDLE__
 
 const app = new Elysia()
-  .get('/', async () => {
+  .get('/*', async () => {
     const app = createElement(App)
     const stream = await renderToReadableStream(app, {
       bootstrapScripts: ['/client/index.js'],

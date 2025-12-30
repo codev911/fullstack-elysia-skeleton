@@ -9,14 +9,14 @@ rimrafSync('./client')
 await Bun.build({
   entrypoints: ['./src/react/index.tsx'],
   outdir: './client',
-}) 
+})
 
 const app = new Elysia()
   .use(staticPlugin({
     assets: 'client',
     prefix: '/client',
   }))
-  .get('/', async () => {
+  .get('/*', async () => {
     // create our react App component
     const app = createElement(App)
 
@@ -30,6 +30,6 @@ const app = new Elysia()
       headers: { 'Content-Type': 'text/html' },
     })
   })
-  .listen(3000) 
+  .listen(3000)
 
 console.log(`🚀 Server running at http://localhost:${app.server?.port}`)

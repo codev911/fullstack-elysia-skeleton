@@ -1,9 +1,9 @@
 /// <reference lib="dom" />
 /// <reference lib="dom.iterable" />
-import React, { useState } from 'react'
+import React from 'react'
+import Router from './router'
 
 export default function App() {
-  const [count, setCount] = useState(0)
   return (
     <html>
       <head>
@@ -13,8 +13,7 @@ export default function App() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
       <body>
-        <h1>Counter {count}</h1>
-        <button onClick={() => setCount(count + 1)}>Increment</button>
+        <Router />
       </body>
     </html>
   )
