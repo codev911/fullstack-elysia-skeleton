@@ -1,7 +1,24 @@
 /// <reference lib="dom" />
 /// <reference lib="dom.iterable" />
 import React from 'react'
-import Router from './router'
+import Router, { useRouter, routes } from './router'
+import Header from './components/ui/header'
+
+function PageContent() {
+  const { currentPath } = useRouter()
+  const Component = routes[currentPath] || routes['/']
+
+  return <Component />
+}
+
+function AppContent() {
+  return (
+    <>
+      <Header />
+      <PageContent />
+    </>
+  )
+}
 
 export default function App() {
   return (
@@ -14,7 +31,9 @@ export default function App() {
         <link href="/client/styles/globals.css" rel="stylesheet" />
       </head>
       <body>
-        <Router />
+        <Router>
+          <AppContent />
+        </Router>
       </body>
     </html>
   )

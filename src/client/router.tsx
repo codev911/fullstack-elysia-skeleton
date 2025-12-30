@@ -1,36 +1,33 @@
 /// <reference lib="dom" />
 /// <reference lib="dom.iterable" />
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, createContext, useContext } from 'react'
 import Home from './pages/Home'
 import Counter from './pages/Counter'
 
-type Route = '/' | '/counter'
+export type Route = '/' | '/counter'
 
-const routes: Record<Route, React.ComponentType> = {
+export const routes: Record<Route, React.ComponentType> = {
   '/': Home,
   '/counter': Counter,
 }
 
-function Link({ to, children, onClick }: { to: string; children: React.ReactNode; onClick?: () => void }) {
-  const handleClick = (e: React.MouseEvent) => {
-    e.preventDefault()
-    window.history.pushState(null, '', to)
-    window.dispatchEvent(new PopStateEvent('popstate'))
-    onClick?.()
-  }
+const RouterContext = createContext<{
+  currentPath: Route
+  setCurrentPath: (path: Route) => void
+} | null>(null)
 
-  return (
-    <a href={to} onClick={handleClick} style={{ cursor: 'pointer', textDecoration: 'none', color: '#0066cc' }}>
-      {children}
-    </a>
-  )
+export function useRouter() {
+  const context = useContext(RouterContext)
+  if (!context) {
+    throw new Error('useRouter must be used within RouterProvider')
+  }
+  return context
 }
 
-function Router() {
+export default function Router() {
   const [currentPath, setCurrentPath] = useState<Route>('/')
 
   useEffect(() => {
-    // Set initial path from URL on client side only
     const initialPath = window.location.pathname as Route
     setCurrentPath(initialPath)
 
@@ -46,14 +43,8 @@ function Router() {
   const Component = routes[currentPath] || Home
 
   return (
-    <div>
-      <nav style={{ display: 'flex', gap: '1rem', marginBottom: '1rem', padding: '1rem', borderBottom: '1px solid #ccc' }}>
-        <Link to="/">Home</Link>
-        <Link to="/counter">Counter</Link>
-      </nav>
+    <RouterContext.Provider value={{ currentPath, setCurrentPath }}>
       <Component />
-    </div>
+    </RouterContext.Provider>
   )
 }
-
-export default Router
