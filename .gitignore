@@ -14,6 +14,7 @@
 
 # production
 /build
+/dist
 
 # misc
 .DS_Store
@@ -41,5 +42,5 @@ yarn-error.log*
 package-lock.json
 **/*.bun
 
-# public rendered files
-public
+# client rendered location
+/client

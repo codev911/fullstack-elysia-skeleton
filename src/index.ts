@@ -2,22 +2,27 @@ import { Elysia } from 'elysia'
 import { staticPlugin } from '@elysiajs/static'
 import { renderToReadableStream } from 'react-dom/server'
 import { createElement } from 'react'
+import { rimrafSync } from 'rimraf'
 import App from './react/App'
 
+rimrafSync('./client')
 await Bun.build({
   entrypoints: ['./src/react/index.tsx'],
-  outdir: './public',
+  outdir: './client',
 }) 
 
 const app = new Elysia()
-  .use(staticPlugin())
+  .use(staticPlugin({
+    assets: 'client',
+    prefix: '/client',
+  }))
   .get('/', async () => {
     // create our react App component
     const app = createElement(App)
 
     // render the app component to a readable stream
     const stream = await renderToReadableStream(app, {
-      bootstrapScripts: ['/public/index.js'],
+      bootstrapScripts: ['/client/index.js'],
     })
 
     // output the stream as the response
