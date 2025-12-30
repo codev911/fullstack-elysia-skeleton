@@ -35,18 +35,18 @@ import App from '../src/react/App'
 const CLIENT_BUNDLE = ${JSON.stringify(clientBundle)}
 
 const app = new Elysia()
-  .get('/', async () => {
+  .get('/client/index.js', () => {
+    return new Response(CLIENT_BUNDLE, {
+      headers: { 'Content-Type': 'application/javascript; charset=utf-8' },
+    })
+  })
+  .get('/*', async () => {
     const app = createElement(App)
     const stream = await renderToReadableStream(app, {
       bootstrapScripts: ['/client/index.js'],
     })
     return new Response(stream, {
       headers: { 'Content-Type': 'text/html' },
-    })
-  })
-  .get('/client/index.js', () => {
-    return new Response(CLIENT_BUNDLE, {
-      headers: { 'Content-Type': 'application/javascript; charset=utf-8' },
     })
   })
   .listen(3000)
