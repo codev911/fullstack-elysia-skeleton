@@ -7,9 +7,16 @@ import { mkdirSync } from 'node:fs'
 import { rimrafSync } from 'rimraf'
 
 rimrafSync('./dist')
-console.log('🔨 Building client bundle...')
 
-// 1. Build client bundle
+// 1. Build CSS with Tailwind CLI
+console.log('🎨 Building CSS with Tailwind...')
+const cssProc = Bun.spawn(['bunx', '@tailwindcss/cli', '-i', './src/client/styles/globals.css', '-o', './client/styles/globals.css', '--minify'])
+await cssProc.exited
+
+console.log('✅ CSS built')
+
+// 2. Build client bundle
+console.log('🔨 Building client bundle...')
 await build({
   entrypoints: ['./src/client/index.tsx'],
   outdir: './client',
@@ -21,11 +28,13 @@ await build({
 
 console.log('✅ Client bundle built')
 
-// 2. Baca hasil build client
+// 3. Baca hasil build client & CSS
 const clientBundle = await Bun.file('./client/index.js').text()
+const cssBundle = await Bun.file('./client/styles/globals.css').text()
 console.log(`📦 Client bundle size: ${(clientBundle.length / 1024).toFixed(2)} KB`)
+console.log(`📦 CSS bundle size: ${(cssBundle.length / 1024).toFixed(2)} KB`)
 
-// 3. Create temp server file dengan embedded bundle
+// 4. Create temp server file dengan embedded bundle
 const tempServerFile = `
 import { Elysia } from 'elysia'
 import { renderToReadableStream } from 'react-dom/server'
@@ -33,11 +42,17 @@ import { createElement } from 'react'
 import App from '../src/client/App'
 
 const CLIENT_BUNDLE = ${JSON.stringify(clientBundle)}
+const CSS_BUNDLE = ${JSON.stringify(cssBundle)}
 
 const app = new Elysia()
   .get('/client/index.js', () => {
     return new Response(CLIENT_BUNDLE, {
       headers: { 'Content-Type': 'application/javascript; charset=utf-8' },
+    })
+  })
+  .get('/client/styles/globals.css', () => {
+    return new Response(CSS_BUNDLE, {
+      headers: { 'Content-Type': 'text/css; charset=utf-8' },
     })
   })
   .get('/*', async () => {
@@ -63,7 +78,7 @@ await writeFile('./dist/index-embedded.ts', tempServerFile)
 
 console.log('🔨 Compiling to standalone executable...')
 
-// 4. Compile jadi executable using subprocess
+// 5. Compile jadi executable using subprocess
 const proc = Bun.spawn(['bun', 'build', '--compile', './dist/index-embedded.ts', '--outfile', './dist/clipboost'])
 await proc.exited
 
