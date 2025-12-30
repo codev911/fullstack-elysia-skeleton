@@ -24,7 +24,7 @@ export function useRouter() {
   return context
 }
 
-export default function Router() {
+export default function Router({ children }: { children?: React.ReactNode }) {
   const [currentPath, setCurrentPath] = useState<Route>('/')
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export default function Router() {
 
   return (
     <RouterContext.Provider value={{ currentPath, setCurrentPath }}>
-      <Component />
+      {children || <Component />}
     </RouterContext.Provider>
   )
 }

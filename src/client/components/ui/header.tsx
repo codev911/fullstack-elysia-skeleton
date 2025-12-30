@@ -2,6 +2,7 @@
 /// <reference lib="dom.iterable" />
 import React from 'react'
 import { Button } from './button'
+import { useRouter } from '../../router'
 
 type Route = '/' | '/counter'
 
@@ -31,11 +32,9 @@ function NavLink({ to, children, active }: NavLinkProps) {
   )
 }
 
-interface HeaderProps {
-  currentPath: Route
-}
+export default function Header() {
+  const { currentPath } = useRouter()
 
-export default function Header({ currentPath }: HeaderProps) {
   return (
     <nav className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4 h-16 flex items-center gap-2">
