@@ -71,8 +71,5 @@ await proc.exited
 unlinkSync('./dist/index-embedded.ts')
 rimrafSync('./client')
 
-// Copy executable to root
-await Bun.write('./clipboost', Bun.file('./dist/clipboost'))
-
-console.log('✅ Build complete! Executable: ./clipboost')
-console.log('Run: ./clipboost')
+console.log('✅ Build complete! Executable: ./dist/clipboost')
+console.log('Run: ./dist/clipboost')
