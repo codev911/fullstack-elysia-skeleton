@@ -6,6 +6,13 @@ import { rimrafSync } from 'rimraf'
 import App from './client/App'
 
 rimrafSync('./client')
+
+// Build CSS with Tailwind CLI
+console.log('🎨 Building CSS...')
+const cssProc = Bun.spawn(['bunx', '@tailwindcss/cli', '-i', './src/client/styles/globals.css', '-o', './client/styles/globals.css', '--minify'])
+await cssProc.exited
+
+// Build client JS
 await Bun.build({
   entrypoints: ['./src/client/index.tsx'],
   outdir: './client',

@@ -8,9 +8,10 @@ export default function App() {
     <html>
       <head>
         <meta charSet="utf-8" />
-        <title>Bun, Elysia & React</title>
-        <meta name="description" content="Bun, Elysia & React" />
+        <title>ClipBoost</title>
+        <meta name="description" content="Modern full-stack web application" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link href="/client/styles/globals.css" rel="stylesheet" />
       </head>
       <body>
         <Router />
