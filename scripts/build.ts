@@ -11,7 +11,7 @@ console.log('🔨 Building client bundle...')
 
 // 1. Build client bundle
 await build({
-  entrypoints: ['./src/react/index.tsx'],
+  entrypoints: ['./src/client/index.tsx'],
   outdir: './client',
   target: 'browser',
   splitting: false,
@@ -30,7 +30,7 @@ const tempServerFile = `
 import { Elysia } from 'elysia'
 import { renderToReadableStream } from 'react-dom/server'
 import { createElement } from 'react'
-import App from '../src/react/App'
+import App from '../src/client/App'
 
 const CLIENT_BUNDLE = ${JSON.stringify(clientBundle)}
 

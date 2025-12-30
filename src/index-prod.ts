@@ -1,7 +1,7 @@
 import { Elysia } from 'elysia'
 import { renderToReadableStream } from 'react-dom/server'
 import { createElement } from 'react'
-import App from './react/App'
+import App from './client/App'
 
 // Client bundle di-embed saat build
 declare const __CLIENT_BUNDLE__: string

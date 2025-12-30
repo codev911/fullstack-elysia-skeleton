@@ -3,11 +3,11 @@ import { staticPlugin } from '@elysiajs/static'
 import { renderToReadableStream } from 'react-dom/server'
 import { createElement } from 'react'
 import { rimrafSync } from 'rimraf'
-import App from './react/App'
+import App from './client/App'
 
 rimrafSync('./client')
 await Bun.build({
-  entrypoints: ['./src/react/index.tsx'],
+  entrypoints: ['./src/client/index.tsx'],
   outdir: './client',
 })
 
