@@ -6,6 +6,7 @@ import { unlinkSync, existsSync } from 'node:fs'
 import { mkdirSync } from 'node:fs'
 import { rimrafSync } from 'rimraf'
 
+rimrafSync('./dist')
 console.log('🔨 Building client bundle...')
 
 // 1. Build client bundle
